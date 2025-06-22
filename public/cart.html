@@ -12,8 +12,22 @@
   <h3>Add Item to Cart</h3>
   <form method="POST" action="/api/cart/add">
     <label>Product ID: <input type="text" name="productID" /></label><br>
-    <label>Quantity: <input type="number" name="quantity" /></label><br>
+    <label>Quantity: <input type="number" name="quantity" value="1" min="1" /></label><br>
     <button type="submit">Add to Cart</button>
   </form>
+  
+  <h3>Remove Item from Cart</h3>
+  <form method="POST" action="/api/cart/remove">
+    <label>Product to Remove: 
+      <select name="productID">
+        <option value="tesla-model-3">Tesla Model 3</option>
+        <option value="ford-mach-e">Ford Mustang Mach-E</option>
+      </select>
+    </label><br>
+    <button type="submit">Remove from Cart</button>
+  </form>
+  
+  <p><strong>Cart Total: $84,000</strong></p>
+  <p><a href="checkout.html">Proceed to Checkout →</a></p>
 </body>
 </html>

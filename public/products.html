@@ -2,11 +2,24 @@
 <html>
 <head><title>Products</title></head>
 <body>
-  <h2>Product Catalog (Static Example)</h2>
+  <h2>Electric Vehicle Catalog</h2>
   <ul>
-    <li><strong>Tesla Model 3</strong> – $39,000</li>
-    <li><strong>Hyundai Ioniq 5</strong> – $42,000</li>
-    <li><strong>Ford Mustang Mach-E</strong> – $45,000</li>
+    <li><strong>Tesla Model 3</strong> – $39,000 <a href="product-detail.html">[View Details]</a></li>
+    <li><strong>Hyundai Ioniq 5</strong> – $42,000 <a href="product-detail.html">[View Details]</a></li>
+    <li><strong>Ford Mustang Mach-E</strong> – $45,000 <a href="product-detail.html">[View Details]</a></li>
   </ul>
+  
+  <h3>Quick Add to Cart</h3>
+  <form method="POST" action="/api/cart/add">
+    <label>Select Vehicle: 
+      <select name="productID">
+        <option value="tesla-model-3">Tesla Model 3</option>
+        <option value="hyundai-ioniq-5">Hyundai Ioniq 5</option>
+        <option value="ford-mach-e">Ford Mustang Mach-E</option>
+      </select>
+    </label><br>
+    <label>Quantity: <input type="number" name="quantity" value="1" min="1" /></label><br>
+    <button type="submit">Add to Cart</button>
+  </form>
 </body>
 </html>
