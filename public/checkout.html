@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Checkout</title></head>
+<body>
+  <h2>Checkout</h2>
+  <form method="POST" action="/api/orders">
+    <label>Full Name: <input type="text" name="fullName" /></label><br>
+    <label>Shipping Address: <input type="text" name="address" /></label><br>
+    <label>Credit Card #: <input type="text" name="cardNumber" /></label><br>
+    <label>CVV: <input type="text" name="cvv" /></label><br>
+    <label>Expiry Date: <input type="text" name="expiry" /></label><br>
+    <button type="submit">Place Order</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Cart</title></head>
+<body>
+  <h2>Your Cart</h2>
+  <!-- This would normally be dynamic -->
+  <ul>
+    <li>Tesla Model 3 – Quantity: 1</li>
+    <li>Ford Mustang Mach-E – Quantity: 2</li>
+  </ul>
+
+  <h3>Add Item to Cart</h3>
+  <form method="POST" action="/api/cart/add">
+    <label>Product ID: <input type="text" name="productID" /></label><br>
+    <label>Quantity: <input type="number" name="quantity" /></label><br>
+    <button type="submit">Add to Cart</button>
+  </form>
+</body>
+</html>
