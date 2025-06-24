@@ -1,15 +1,39 @@
 <!DOCTYPE html>
 <html>
-<head><title>Checkout</title></head>
+<head>
+  <title>Checkout</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-  <h2>Checkout</h2>
-  <form method="POST" action="/api/orders">
-    <label>Full Name: <input type="text" name="fullName" /></label><br>
-    <label>Shipping Address: <input type="text" name="address" /></label><br>
-    <label>Credit Card #: <input type="text" name="cardNumber" /></label><br>
-    <label>CVV: <input type="text" name="cvv" /></label><br>
-    <label>Expiry Date: <input type="text" name="expiry" /></label><br>
-    <button type="submit">Place Order</button>
-  </form>
+  <div class="top-nav">
+    <div class="back-buttons">
+      <a href="cart.html" class="back-btn">← Cart</a>
+      <a href="index.html" class="back-btn">Home</a>
+    </div>
+    <div class="site-title">WattWheels</div>
+  </div>
+  
+  <div class="main-container">
+    <div class="checkout-container">
+      <h2>Checkout</h2>
+      
+      <form method="POST" action="/api/orders">
+        <div class="form-section">
+          <h3>Shipping Information</h3>
+          <label>Full Name: <input type="text" name="fullName" /></label>
+          <label>Shipping Address: <input type="text" name="address" /></label>
+        </div>
+        
+        <div class="form-section">
+          <h3>Payment Information</h3>
+          <label>Credit Card #: <input type="text" name="cardNumber" /></label>
+          <label>CVV: <input type="text" name="cvv" /></label>
+          <label>Expiry Date: <input type="text" name="expiry" /></label>
+        </div>
+        
+        <button type="submit">Place Order</button>
+      </form>
+    </div>
+  </div>
 </body>
 </html>
