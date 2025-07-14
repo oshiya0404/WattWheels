@@ -93,3 +93,5 @@ const reviewModel = {
 };
 
 module.exports = reviewModel; 
+reviewModel.js
+3 KB
