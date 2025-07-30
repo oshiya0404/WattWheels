@@ -1,0 +1,281 @@
+/* Payment Calculator - Consistent Styling */
+:root {
+  --primary-green: #10b981;
+  --primary-green-dark: #059669;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+  --white: #ffffff;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --rounded-lg: 0.5rem;
+  --rounded-xl: 0.75rem;
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.loan-calculator-page {
+  background: var(--gray-50);
+  padding: var(--space-8) 0;
+  min-height: 100vh;
+}
+
+/* Page Header */
+.page-header {
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+
+.page-title {
+  font-size: 2.25rem;
+  font-weight: bold;
+  color: var(--gray-900);
+  margin-bottom: var(--space-2);
+}
+
+.page-subtitle {
+  font-size: 1.125rem;
+  color: var(--gray-500);
+  margin: 0;
+}
+
+/* Calculator Layout */
+.calculator-layout {
+  align-items: start;
+  gap: var(--space-8);
+}
+
+/* Form Styling */
+.calculator-form {
+  padding: var(--space-8);
+}
+
+.calculator-form h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--gray-900);
+  margin-bottom: var(--space-2);
+}
+
+.form-intro {
+  color: var(--gray-500);
+  margin-bottom: var(--space-6);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: var(--space-6);
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: var(--space-2);
+}
+
+/* Input Groups - Fixed for browser compatibility */
+.input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.input-prefix,
+.input-suffix {
+  background: var(--gray-100);
+  color: var(--gray-500);
+  padding: var(--space-3);
+  font-size: 1rem;
+  font-weight: 600;
+  border: 1px solid var(--gray-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3rem;
+}
+
+.input-prefix {
+  border-right: none;
+  border-radius: var(--rounded-lg) 0 0 var(--rounded-lg);
+}
+
+.input-suffix {
+  border-left: none;
+  border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+}
+
+.input-group .form-control {
+  border-radius: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+/* When there's a prefix, round the right side of input */
+.input-prefix + .form-control {
+  border-left: none;
+  border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+}
+
+/* When input has suffix, round the left side of input */
+.form-control + .input-suffix {
+  border-left: none;
+}
+
+.input-group .form-control:not(.input-prefix + .form-control) {
+  border-right: none;
+  border-radius: var(--rounded-lg) 0 0 var(--rounded-lg);
+}
+
+/* Form Help Text */
+.form-help {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  margin-top: var(--space-2);
+  display: block;
+}
+
+/* Button Styling */
+.btn-large {
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: var(--space-4);
+  background: var(--primary-green);
+  color: var(--white);
+  border: none;
+  border-radius: var(--rounded-lg);
+  cursor: pointer;
+
+  min-height: 48px;
+}
+
+.btn-large:hover {
+  background: var(--primary-green-dark);
+}
+
+.btn-large:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 0.5);
+}
+
+/* Results Section */
+.calculator-result {
+  padding: var(--space-8);
+}
+
+.calculator-result h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--gray-900);
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+/* Result Highlight */
+.result-highlight {
+  background: var(--primary-green);
+  color: var(--white);
+  padding: var(--space-8);
+  border-radius: var(--rounded-xl);
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.result-label {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.result-amount {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--white);
+}
+
+/* Result Details */
+.result-details {
+  margin-bottom: var(--space-6);
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4);
+  background: var(--gray-50);
+  border-radius: var(--rounded-lg);
+  border: 1px solid var(--gray-200);
+  margin-bottom: var(--space-3);
+}
+
+.result-item span:first-child {
+  color: var(--gray-500);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.result-item .amount {
+  color: var(--gray-900);
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+
+/* Result CTA */
+.result-cta {
+  text-align: center;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--gray-200);
+}
+
+.result-cta p {
+  color: var(--gray-500);
+  margin-bottom: var(--space-4);
+  font-size: 1rem;
+}
+
+/* Result Placeholder */
+.result-placeholder {
+  padding: var(--space-12) var(--space-8);
+  text-align: center;
+  border: 2px dashed var(--gray-300);
+  background: var(--white);
+  border-radius: var(--rounded-xl);
+}
+
+.result-placeholder .placeholder-icon {
+  font-size: 3rem;
+  color: var(--gray-300);
+  margin-bottom: var(--space-6);
+}
+
+.result-placeholder h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--gray-500);
+  margin-bottom: var(--space-3);
+}
+
+.result-placeholder p {
+  color: var(--gray-500);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+ 

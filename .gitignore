@@ -25,3 +25,12 @@ yarn-error.log*
 # Test output / coverage (if added later)
 coverage/
 tests/output/
+
+# Build artifacts
+dist/
+build/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
