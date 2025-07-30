@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-nav">
+    <div class="back-buttons">
+      <a href="products.html" class="back-btn">← Products</a>
+      <a href="checkout.html" class="back-btn">Checkout</a>
+    </div>
+    <div class="site-title">WattWheels</div>
+  </div>
+  
+  <div class="main-container">
+    <div class="cart-container">
+      <h2>Your Cart</h2>
+      
+      <div class="cart-items">
+        <h3>Cart Contents</h3>
+        <div class="cart-item">
+          <span>Tesla Model 3 – Quantity: 1</span>
+          <span>$39,000</span>
+        </div>
+        <div class="cart-item">
+          <span>Ford Mustang Mach-E – Quantity: 2</span>
+          <span>$90,000</span>
+        </div>
+      </div>
+
+      <div class="cart-total">
+        Cart Total: $129,000
+      </div>
+
+      <div class="section">
+        <h3>Add Item to Cart</h3>
+        <form method="POST" action="/api/cart/add">
+          <label>Product ID: <input type="text" name="productID" /></label>
+          <label>Quantity: <input type="number" name="quantity" value="1" min="1" /></label>
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+      
+      <div class="section">
+        <h3>Remove Item from Cart</h3>
+        <form method="POST" action="/api/cart/remove">
+          <label>Product to Remove: 
+            <select name="productID">
+              <option value="tesla-model-3">Tesla Model 3</option>
+              <option value="ford-mach-e">Ford Mustang Mach-E</option>
+            </select>
+          </label>
+          <button type="submit">Remove from Cart</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
