@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chatbot Help</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-nav">
+    <div class="back-buttons">
+      <a href="index.html" class="back-btn">← Home</a>
+      <a href="products.html" class="back-btn">Products</a>
+    </div>
+    <div class="site-title">WattWheels</div>
+  </div>
+  
+  <div class="main-container">
+    <h2>Customer Support</h2>
+    
+    <div class="chatbot-container">
+      <h3>Ask WattWheels Assistant</h3>
+      
+      <div class="chatbot-input">
+        <form method="POST" action="/api/chatbot">
+          <label>Ask something: <input type="text" name="message" /></label>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+      
+      <div class="section">
+        <h3>Suggested Questions</h3>
+        <p>Try: "Where do I checkout?" or "Show me Teslas"</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

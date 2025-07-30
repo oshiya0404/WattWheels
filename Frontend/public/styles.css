@@ -1,0 +1,479 @@
+/* WattWheels - Electric Vehicle Store */
+/* Final Design Structure - Ready for Colors & Backend Integration */
+/* 
+   BACKEND DEVELOPERS: 
+   - All forms point to /api/ endpoints
+   - Form field names are consistent across pages
+   - Responsive design works on all devices
+   - Easy to add dynamic content by replacing static elements
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* ============================================
+   NAVIGATION & HEADER COMPONENTS
+   ============================================ */
+
+/* Top Navigation Bar - Sticky header for all pages except index */
+.top-nav {
+    position: sticky;
+    top: 0;
+    background-color: #f8f8f8;
+    border-bottom: 2px solid #ddd;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    width: 100%;
+}
+
+.back-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.back-btn {
+    padding: 8px 15px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    text-decoration: none;
+    color: #333;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.back-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.site-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ============================================
+   LAYOUT CONTAINERS
+   ============================================ */
+
+/* Main Content Container - 75% width, max 900px */
+.main-container {
+    width: 75%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: calc(100vh - 60px);
+}
+
+/* ============================================
+   TYPOGRAPHY & HEADERS
+   ============================================ */
+
+h1 {
+    text-align: center;
+    font-size: 48px;
+    margin: 40px 0;
+    padding: 30px;
+    border: 3px solid #333;
+    background-color: #f9f9f9;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    padding: 20px;
+    border-bottom: 2px solid #333;
+    background-color: #f5f5f5;
+}
+
+h3 {
+    font-size: 20px;
+    margin: 20px 0 15px 0;
+    padding: 10px;
+    border-left: 4px solid #333;
+    background-color: #f0f0f0;
+}
+
+/* ============================================
+   HOMEPAGE NAVIGATION GRID
+   Backend: Replace with dynamic menu generation
+   ============================================ */
+
+.nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    list-style: none;
+    margin: 30px 0;
+}
+
+.nav-grid li {
+    background-color: #f8f8f8;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.nav-grid li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.nav-grid a {
+    display: block;
+    padding: 25px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 6px;
+}
+
+/* ============================================
+   PRODUCT DISPLAY COMPONENTS
+   Backend: Replace with dynamic product loops
+   ============================================ */
+
+.product-list {
+    display: grid;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+/* Individual Product Card - Ready for dynamic data */
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border: 2px solid #ddd;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+
+.product-item strong {
+    font-size: 18px;
+    flex: 1;
+}
+
+.product-price {
+    font-size: 16px;
+    margin: 0 20px;
+    color: #666;
+}
+
+.product-item a {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.product-item a:hover {
+    background-color: #555;
+}
+
+/* ============================================
+   FORM COMPONENTS
+   Backend: All forms have consistent field names
+   ============================================ */
+
+.form-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: #f8f8f8;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 30px;
+}
+
+form {
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin: 15px 0 5px 0;
+    font-weight: 600;
+    color: #333;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #666;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+/* ============================================
+   PRODUCT DETAIL PAGE
+   Backend: Replace with dynamic product data
+   ============================================ */
+
+.product-detail {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #f8f8f8;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.product-detail p {
+    margin: 15px 0;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* ============================================
+   SHOPPING CART COMPONENTS
+   Backend: Replace with dynamic cart data
+   ============================================ */
+
+.cart-container {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.cart-items {
+    background-color: #f8f8f8;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    padding: 15px;
+    margin: 10px 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-total {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    padding: 25px;
+    background-color: #f0f0f0;
+    border: 3px solid #333;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+/* ============================================
+   ADMIN DASHBOARD COMPONENTS
+   Backend: Replace with dynamic stats
+   ============================================ */
+
+.dashboard-container {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+}
+
+.dashboard-section {
+    background-color: #f8f8f8;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stats-grid p {
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.alert {
+    padding: 15px;
+    margin: 10px 0;
+    background-color: #fff8dc;
+    border-left: 4px solid #ffa500;
+    border-radius: 4px;
+}
+
+/* ============================================
+   CHECKOUT COMPONENTS
+   ============================================ */
+
+.checkout-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-section {
+    background-color: #f8f8f8;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.form-section h3 {
+    margin-top: 0;
+    background-color: white;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   UTILITY SECTIONS
+   ============================================ */
+
+.section {
+    background-color: #f8f8f8;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.container {
+    margin: 20px 0;
+}
+
+/* ============================================
+   CHATBOT COMPONENTS
+   ============================================ */
+
+.chatbot-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #f8f8f8;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.chatbot-input {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .main-container {
+        width: 90%;
+        padding: 15px;
+    }
+    
+    .top-nav {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .nav-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 32px;
+        padding: 20px;
+    }
+    
+    h2 {
+        font-size: 24px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-container {
+        width: 95%;
+    }
+    
+    .form-container,
+    .product-detail,
+    .chatbot-container {
+        padding: 20px;
+    }
+    
+    .cart-total {
+        font-size: 24px;
+        padding: 20px;
+    }
+} 
