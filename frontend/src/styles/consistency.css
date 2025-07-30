@@ -1,0 +1,291 @@
+/* 
+ * WattWheels UI Consistency Guidelines
+ * This file contains utility classes and consistent patterns
+ * to ensure uniform UI across the entire application
+ */
+
+/* ============================================
+   CONSISTENT HOVER EFFECTS
+   ============================================ */
+
+/* Simple hover states for interactive elements */
+.hover-lift {
+  transition: box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.hover-bg {
+  transition: background-color 0.2s ease;
+}
+
+.hover-bg:hover {
+  background-color: var(--gray-50);
+}
+
+.hover-border {
+  transition: border-color 0.2s ease;
+}
+
+.hover-border:hover {
+  border-color: var(--gray-300);
+}
+
+/* ============================================
+   CONSISTENT BUTTON PATTERNS
+   ============================================ */
+
+/* Ensure all buttons follow the same pattern */
+.btn-consistent {
+  font-family: 'TikTok Sans', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--rounded-lg);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  user-select: none;
+  min-height: 44px;
+}
+
+.btn-consistent:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.5);
+}
+
+.btn-consistent:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   CONSISTENT CARD PATTERNS
+   ============================================ */
+
+.card-consistent {
+  background-color: var(--white);
+  border-radius: var(--rounded-xl);
+  box-shadow: var(--shadow);
+  padding: var(--space-6);
+  border: 1px solid var(--gray-200);
+  transition: box-shadow 0.2s ease;
+}
+
+.card-consistent:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.card-consistent-small {
+  padding: var(--space-4);
+  border-radius: var(--rounded-lg);
+}
+
+.card-consistent-large {
+  padding: var(--space-8);
+  border-radius: var(--rounded-2xl);
+}
+
+/* ============================================
+   CONSISTENT FORM PATTERNS
+   ============================================ */
+
+.form-consistent .form-control {
+  font-family: 'TikTok Sans', sans-serif;
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--rounded-lg);
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--white);
+}
+
+.form-consistent .form-control:focus {
+  outline: none;
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 0.1);
+}
+
+.form-consistent .form-control:hover {
+  border-color: var(--gray-400);
+}
+
+/* ============================================
+   CONSISTENT NAVIGATION PATTERNS
+   ============================================ */
+
+.nav-consistent {
+  font-family: 'TikTok Sans', sans-serif;
+  color: var(--gray-700);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--rounded-lg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-consistent:hover {
+  background-color: var(--gray-100);
+  color: var(--gray-900);
+}
+
+.nav-consistent.active {
+  color: var(--white);
+  background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+}
+
+/* ============================================
+   CONSISTENT PRODUCT/ITEM CARDS
+   ============================================ */
+
+.item-card-consistent {
+  background: var(--white);
+  border-radius: var(--rounded-xl);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  overflow: hidden;
+}
+
+.item-card-consistent:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gray-300);
+}
+
+.item-card-consistent .item-image {
+  position: relative;
+  overflow: hidden;
+  background: var(--gray-100);
+}
+
+.item-card-consistent .item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.2s ease;
+}
+
+.item-card-consistent:hover .item-image img {
+  opacity: 0.9;
+}
+
+/* ============================================
+   CONSISTENT SPACING PATTERNS
+   ============================================ */
+
+.section-consistent {
+  padding: var(--space-12) 0;
+}
+
+.section-consistent-small {
+  padding: var(--space-8) 0;
+}
+
+.section-consistent-large {
+  padding: var(--space-16) 0;
+}
+
+.container-consistent {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+
+.heading-consistent {
+  font-family: 'TikTok Sans', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--gray-900);
+}
+
+.text-consistent {
+  font-family: 'TikTok Sans', sans-serif;
+  line-height: 1.6;
+  color: var(--gray-700);
+}
+
+.text-consistent-muted {
+  color: var(--gray-500);
+}
+
+.flex-consistent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.flex-consistent-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.grid-consistent {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid-consistent-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.grid-consistent-3 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.grid-consistent-4 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.status-consistent {
+  font-family: 'TikTok Sans', sans-serif;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--rounded-lg);
+  font-weight: 500;
+  font-size: 0.875rem;
+  border: 1px solid;
+}
+
+.status-consistent-success {
+  background-color: rgb(16 185 129 / 0.1);
+  color: var(--success-green);
+  border-color: var(--success-green);
+}
+
+.status-consistent-error {
+  background-color: rgb(239 68 68 / 0.1);
+  color: var(--error-red);
+  border-color: var(--error-red);
+}
+
+.status-consistent-warning {
+  background-color: rgb(245 158 11 / 0.1);
+  color: var(--warning-orange);
+  border-color: var(--warning-orange);
+}
+
+
+
+/* Focus indicators for keyboard navigation */
+.focusable-consistent:focus {
+  outline: 2px solid var(--primary-green);
+  outline-offset: 2px;
+}
+
+

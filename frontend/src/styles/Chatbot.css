@@ -1,0 +1,208 @@
+/* Chatbot Page Styling with TikTok Sans */
+.chatbot-page {
+  min-height: 100vh;
+  background: var(--gray-50);
+  padding: var(--space-6) 0;
+}
+
+.chatbot-page .container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.page-title {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--gray-900);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.page-subtitle {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 1.125rem;
+  color: var(--gray-600);
+  margin: 0;
+  font-weight: 400;
+}
+
+.chatbot-container {
+  background: var(--white);
+  border-radius: var(--rounded-2xl);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: var(--space-6);
+  overflow-y: auto;
+  background: var(--gray-50);
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: var(--rounded);
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: var(--rounded);
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
+}
+
+.message {
+  margin-bottom: var(--space-6);
+  display: flex;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message-content {
+  font-family: 'TikTok Sans', sans-serif;
+  max-width: 70%;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--rounded-xl);
+  font-size: 1rem;
+  line-height: 1.6;
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+  font-weight: 400;
+}
+
+.message.bot .message-content {
+  background: var(--white);
+  color: var(--gray-800);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+}
+
+.message.user .message-content {
+  background: var(--gray-800);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.chat-input {
+  padding: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--gray-200);
+  background: var(--white);
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.chat-input .form-control {
+  font-family: 'TikTok Sans', sans-serif;
+  flex: 1;
+  padding: var(--space-4);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--rounded-lg);
+  font-size: 1rem;
+
+  background: var(--gray-50);
+  font-weight: 400;
+}
+
+.chat-input .form-control:focus {
+  outline: none;
+  border-color: var(--gray-500);
+  box-shadow: 0 0 0 3px rgb(107 114 128 / 0.1);
+  background: var(--white);
+}
+
+.chat-input .form-control::placeholder {
+  font-family: 'TikTok Sans', sans-serif;
+  color: var(--gray-400);
+}
+
+.chat-input .btn-primary {
+  font-family: 'TikTok Sans', sans-serif;
+  padding: var(--space-4) var(--space-6);
+  background: var(--gray-900);
+  color: var(--white);
+  border: none;
+  border-radius: var(--rounded-lg);
+  cursor: pointer;
+
+  font-weight: 600;
+  font-size: 1rem;
+  min-width: 120px;
+}
+
+.chat-input .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.chat-input .btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Typing indicator for main chat */
+.typing-indicator {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: var(--space-2) 0;
+}
+
+.typing-indicator span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gray-400);
+  animation: typingBounce 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+ 

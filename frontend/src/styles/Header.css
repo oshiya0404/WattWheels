@@ -1,0 +1,234 @@
+/* Modern Header Design with TikTok Sans */
+.header {
+  background: var(--white);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--gray-200);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+}
+
+.header-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  height: 80px;
+}
+
+/* Logo Design */
+.header-left .logo {
+  font-family: 'TikTok Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--gray-900);
+  text-decoration: none;
+
+  letter-spacing: -0.025em;
+}
+
+.header-left .logo:hover {
+  color: var(--gray-700);
+}
+
+.logo-icon {
+  font-size: 2.25rem;
+  color: var(--gray-600);
+  filter: drop-shadow(0 2px 4px rgba(107, 114, 128, 0.2));
+}
+
+/* Navigation */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav-link {
+  font-family: 'TikTok Sans', sans-serif;
+  color: var(--gray-700);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--rounded-lg);
+
+  position: relative;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background-color: var(--gray-100);
+  color: var(--gray-900);
+}
+
+.nav-link.active {
+  color: var(--white);
+  background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+  box-shadow: var(--shadow-md);
+}
+
+/* Header Right Section */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Cart Link */
+.cart-link {
+  font-family: 'TikTok Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--gray-700);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--rounded-lg);
+
+  position: relative;
+  border: 1px solid var(--gray-200);
+}
+
+.cart-link:hover {
+  background-color: var(--gray-100);
+  color: var(--gray-900);
+  border-color: var(--gray-300);
+}
+
+.cart-count {
+  font-family: 'TikTok Sans', sans-serif;
+  background: linear-gradient(135deg, var(--secondary-yellow), var(--secondary-yellow-dark));
+  color: var(--gray-900);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--white);
+}
+
+/* User Menu */
+.user-menu {
+  position: relative;
+}
+
+.user-greeting {
+  font-family: 'TikTok Sans', sans-serif;
+  color: var(--gray-700);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  border-radius: var(--rounded-lg);
+
+  border: 1px solid var(--gray-200);
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.user-greeting::after {
+  content: '▼';
+  font-size: 0.75rem;
+
+}
+
+.user-greeting:hover {
+  background-color: var(--gray-50);
+  border-color: var(--gray-300);
+  color: var(--gray-700);
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  background-color: var(--white);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--rounded-xl);
+  min-width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.2s ease;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.user-menu:hover .user-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+.user-dropdown:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-item {
+  font-family: 'TikTok Sans', sans-serif;
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  color: var(--gray-700);
+  text-decoration: none;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: var(--gray-50);
+  color: var(--gray-700);
+}
+
+.logout-btn {
+  color: var(--error-red);
+  border-top: 1px solid var(--gray-200);
+}
+
+.logout-btn:hover {
+  background-color: rgb(239 68 68 / 0.05);
+  color: var(--error-red);
+}
+
+/* Auth Buttons */
+.auth-buttons {
+  display: flex;
+  gap: var(--space-3);
+}
+
+
+
+ 
