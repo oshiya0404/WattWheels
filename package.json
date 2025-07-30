@@ -13,7 +13,7 @@
     "dev": "npm start",
     "frontend": "webpack serve --mode development",
     "backend": "node backend/app.js",
-    "build": "webpack --mode production",
+    "build": "npx webpack --mode production",
     "vercel-build": "npm run build",
     "stop": "pkill -f \"node backend/app.js\" && pkill -f \"webpack serve\""
   },
