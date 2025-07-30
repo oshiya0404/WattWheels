@@ -1,0 +1,402 @@
+.home {
+  overflow-x: hidden;
+  position: relative;
+  background-color: #fafbfc;
+}
+
+/* Hero Section */
+.hero-section {
+  background: var(--gray-900);
+  color: var(--white);
+  padding: var(--space-32) 0;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+
+.hero-section .container {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.hero-content {
+  text-align: center;
+}
+
+.hero-badge {
+  font-family: 'TikTok Sans', sans-serif;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--rounded-full);
+  font-size: 0.925rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: var(--space-6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero-title {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  margin-bottom: var(--space-6);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  animation: slideInUp 0.6s ease-out 0.2s both;
+}
+
+.hero-description {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+  margin-bottom: var(--space-10);
+  opacity: 0.9;
+  max-width: 640px;
+  line-height: 1.7;
+  font-weight: 400;
+  margin-left: auto;
+  margin-right: auto;
+  animation: slideInUp 0.6s ease-out 0.4s both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: var(--space-6);
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: slideInUp 0.6s ease-out 0.6s both;
+}
+
+
+/* Section Headers */
+.section-header {
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 2.5rem;
+  color: var(--gray-900);
+  margin-bottom: var(--space-4);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  position: relative;
+}
+
+
+.section-subtitle {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 1.125rem;
+  color: var(--gray-600);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Featured Products Section */
+.featured-products-section {
+  padding: var(--space-24) 0;
+  background: var(--white);
+  position: relative;
+}
+.featured-products-section {
+  padding: var(--space-20) 0;
+  background: var(--white);
+  position: relative;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: var(--space-8);
+  margin-bottom: var(--space-12);
+  padding: 0 var(--space-4);
+}
+
+.featured-product-card {
+  background: var(--white);
+  border-radius: var(--rounded-2xl);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-md);
+
+  overflow: hidden;
+  position: relative;
+}
+
+.featured-product-card:hover {
+  background-color: var(--gray-50);
+  border-color: var(--primary-green);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+}
+
+.product-badge {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  background: linear-gradient(135deg, var(--secondary-yellow), var(--secondary-yellow-dark));
+  color: var(--white);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--rounded-full);
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  z-index: 2;
+  box-shadow: var(--shadow-md);
+}
+
+.featured-product-card .product-image {
+  height: 280px;
+  overflow: hidden;
+  position: relative;
+  background: var(--gray-100);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.featured-product-card .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+
+  background: var(--gray-50);
+}
+
+.featured-product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.featured-product-card .product-info {
+  padding: var(--space-6);
+}
+
+.featured-product-card .product-category {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.featured-product-card .product-title {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: var(--space-3);
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.featured-product-card .product-description {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+  margin-bottom: var(--space-4);
+  font-weight: 400;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.featured-product-card .product-price {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--gray-900);
+}
+
+.featured-cta {
+  text-align: center;
+}
+
+/* Features Section */
+.features-section {
+  padding: var(--space-24) 0;
+  position: relative;
+  border-radius: var(--rounded-2xl);
+  margin: var(--space-12) var(--space-4);
+}
+
+.features-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(107, 114, 128, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(107, 114, 128, 0.03) 0%, transparent 50%);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-8);
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--space-4);
+}
+
+.feature-card {
+  padding: var(--space-8);
+  background: var(--white);
+  border-radius: var(--rounded-xl);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.feature-card:hover {
+  background-color: var(--gray-50);
+  border-color: var(--primary-green);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.feature-content {
+  width: 100%;
+}
+
+.feature-title {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: var(--space-3);
+  letter-spacing: -0.025em;
+}
+
+.feature-description {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 0.925rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Call to Action Section */
+.cta-section {
+  padding: var(--space-28) 0;
+  background: var(--gray-900);
+  color: var(--white);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--rounded-2xl);
+  margin: var(--space-12) var(--space-4);
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 30% 70%, rgba(107, 114, 128, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, rgba(107, 114, 128, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* Vertical centering */
+  align-items: center;       /* Horizontal centering */
+  padding: 40px 20px;        /* Consistent padding top/bottom */
+  text-align: center;        /* Center text for better alignment */
+  box-sizing: border-box;
+}
+
+
+.cta-content h2 {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-bottom: var(--space-6);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.cta-content p {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 1.125rem;
+  margin-bottom: var(--space-8);
+  opacity: 0.95;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-direction: row;
+
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.loading-spinner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--gray-200);
+  border-top: 4px solid var(--primary-green);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-spinner p {
+  font-family: 'TikTok Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--gray-600);
+  margin: 0;
+  font-weight: 500;
+}
+
