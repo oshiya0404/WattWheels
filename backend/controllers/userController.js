@@ -1,30 +1,48 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const userModel = require('../models/userModel');
+const userDAO = require('../models/userDAO');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 
 const userController = {
   register: async (req, res) => {
     try {
-      const { name, email, password, role } = req.body;
+      const { firstName, lastName, email, password, role } = req.body;
       
-      if (!name || !email || !password) {
-        return res.status(400).json({ error: 'Name, email, and password are required' });
+      if (!firstName || !lastName || !email || !password) {
+        return res.status(400).json({ error: 'Missing required fields' });
       }
       
-      if (userModel.getUserByEmail(email)) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return res.status(400).json({ error: 'Invalid email format' });
+      }
+      
+      if (password.length < 6) {
+        return res.status(400).json({ error: 'Password must be at least 6 characters' });
+      }
+      
+      const existingUser = await userDAO.getUserByEmail(email);
+      if (existingUser) {
         return res.status(400).json({ error: 'User already exists' });
       }
       
       const hashedPassword = await bcrypt.hash(password, 10);
-      const user = userModel.createUser(name, email, hashedPassword, role);
+      const fullName = `${firstName} ${lastName}`;
+      const user = await userDAO.createUser(fullName, email, hashedPassword, role);
+      
       const token = jwt.sign({ userId: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '24h' });
       
       const { password: _, ...userResponse } = user;
-      res.status(201).json({ message: 'User registered successfully', user: userResponse, token });
+      
+      res.status(201).json({ 
+        success: true, 
+        data: { user: userResponse, token }, 
+        message: 'User registered successfully' 
+      });
     } catch (error) {
-      res.status(500).json({ error: 'Registration failed' });
+      console.log('Registration error:', error);
+      res.status(500).json({ error: error.message || 'Registration failed' });
     }
   },
 
@@ -33,71 +51,96 @@ const userController = {
       const { email, password } = req.body;
       
       if (!email || !password) {
-        return res.status(400).json({ error: 'Email and password are required' });
+        return res.status(400).json({ error: 'Email and password required' });
       }
       
-      const user = userModel.getUserByEmail(email);
-      if (!user || !await bcrypt.compare(password, user.password)) {
+      const user = await userDAO.getUserByEmail(email);
+      if (!user) {
+        return res.status(401).json({ error: 'Invalid credentials' });
+      }
+      
+      const passwordMatch = await bcrypt.compare(password, user.password);
+      if (!passwordMatch) {
         return res.status(401).json({ error: 'Invalid credentials' });
       }
       
       const token = jwt.sign({ userId: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '24h' });
+      
       const { password: _, ...userResponse } = user;
       
-      res.json({ message: 'Login successful', user: userResponse, token });
+      res.json({ 
+        success: true, 
+        data: { user: userResponse, token }, 
+        message: 'Login successful' 
+      });
     } catch (error) {
+      console.log('Login error:', error);
       res.status(500).json({ error: 'Login failed' });
     }
   },
 
-  getProfile: (req, res) => {
+  getProfile: async (req, res) => {
     try {
-      const user = userModel.getUserById(req.user.userId);
-      if (!user) return res.status(404).json({ error: 'User not found' });
+      const user = await userDAO.getUserById(req.user.userId);
+      if (!user) {
+        return res.status(404).json({ error: 'User not found' });
+      }
       
       const { password: _, ...userResponse } = user;
-      res.json(userResponse);
+      res.json({ success: true, data: userResponse, message: 'Profile retrieved successfully' });
     } catch (error) {
+      console.log('Error getting profile:', error);
       res.status(500).json({ error: 'Failed to get profile' });
     }
   },
 
   updateProfile: async (req, res) => {
     try {
-      const updates = req.body;
+      const updates = { ...req.body };
+      
       if (updates.password) {
         updates.password = await bcrypt.hash(updates.password, 10);
       }
       
-      const user = userModel.updateUser(req.user.userId, updates);
-      if (!user) return res.status(404).json({ error: 'User not found' });
+      const user = await userDAO.updateUser(req.user.userId, updates);
+      if (!user) {
+        return res.status(404).json({ error: 'User not found' });
+      }
       
       const { password: _, ...userResponse } = user;
-      res.json({ message: 'Profile updated', user: userResponse });
+      res.json({ success: true, data: userResponse, message: 'Profile updated successfully' });
     } catch (error) {
-      res.status(500).json({ error: 'Update failed' });
+      console.log('Error updating profile:', error);
+      res.status(500).json({ error: 'Failed to update profile' });
     }
   },
 
-  getAllUsers: (req, res) => {
+  getAllUsers: async (req, res) => {
     try {
-      const users = userModel.getAllUsers().map(user => {
+      const users = await userDAO.getAllUsers();
+      
+      const usersResponse = users.map(user => {
         const { password: _, ...userResponse } = user;
         return userResponse;
       });
-      res.json(users);
+      
+      res.json({ success: true, data: usersResponse, message: 'Users retrieved successfully' });
     } catch (error) {
+      console.log('Error getting users:', error);
       res.status(500).json({ error: 'Failed to get users' });
     }
   },
 
-  deleteUser: (req, res) => {
+  deleteUser: async (req, res) => {
     try {
-      const deleted = userModel.deleteUser(req.params.id);
-      if (!deleted) return res.status(404).json({ error: 'User not found' });
-      res.json({ message: 'User deleted' });
+      const deleted = await userDAO.deleteUser(req.params.id);
+      if (!deleted) {
+        return res.status(404).json({ error: 'User not found' });
+      }
+      res.json({ message: 'User deleted successfully' });
     } catch (error) {
-      res.status(500).json({ error: 'Delete failed' });
+      console.log('Error deleting user:', error);
+      res.status(500).json({ error: 'Failed to delete user' });
     }
   }
 };
