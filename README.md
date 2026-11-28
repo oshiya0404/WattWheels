@@ -6,17 +6,27 @@ This repository is a portfolio copy of our original group project, showcasing ou
 
 All original contributions and commit history have been preserved. Credit for the project belongs to all team members.
 
+## Technology Stack
+
+- Frontend: JavaScript, HTML, CSS
+- Backend: Node.js
+- Authentication: JWT
+- API: RESTful API
+- Architecture: MVC (Model-View-Controller)
+- Testing: Postman
+- Version Control: Git & GitHub
+
 ## Quick Setup
 
 ### Prerequisites
-- Node.js (I used version 18+)
+- Node.js (version 18+)
 - npm
 
 ### Installation
 1. Clone the repo:
 ```bash
-git clone https://github.com/atmiya0/wattwheels-eecs4413.git
-cd wattwheels
+git clone https://github.com/oshiya0404/WattWheels.git
+cd WattWheels
 ```
 
 2. Install dependencies:
@@ -52,7 +62,7 @@ Main endpoints:
 ## Testing the API
 
 ### Method 1: Postman (Recommended)
-I've included a Postman collection with 20 test cases covering all the major functionality.
+This project includes a Postman collection with 20 test cases covering all the major functionality.
 
 1. Open Postman
 2. Import the collection: `tests/wattwheels.postman_collection.json`
@@ -107,7 +117,7 @@ wattwheels/
 - [x] JWT authentication
 - [x] CORS support
 
-## Notes for TA
+## Technical Notes
 
 - The app uses in-memory storage for now (no database setup required)
 - All API endpoints are documented in the Postman collection
