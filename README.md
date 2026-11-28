@@ -16,6 +16,26 @@ All original contributions and commit history have been preserved. Credit for th
 - Testing: Postman
 - Version Control: Git & GitHub
 
+## Team & Contributions
+
+WattWheels was developed collaboratively by a team of four students as part of EECS 4413.
+
+### My Contributions
+
+- Implemented authentication and user management functionality.
+- Contributed to backend development and project integration.
+- Collaborated with team members to integrate individual modules into the application.
+- Participated in project deliverables and collaborative development using Git and GitHub.
+
+### Project Contributors
+
+- [oshiya0404](https://github.com/oshiya0404)
+- [atmiya0](https://github.com/atmiya0)
+- [PratyushJajodia](https://github.com/PratyushJajodia)
+- [dhruvkapa](https://github.com/dhruvkapa)
+
+The original commit history has been preserved to reflect each team member's contributions.
+
 ## Quick Setup
 
 ### Prerequisites
