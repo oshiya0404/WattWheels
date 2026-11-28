@@ -1,6 +1,10 @@
 # WattWheels - E-commerce Platform
 
-Hey! This is my WattWheels project for EECS 4413. It's an e-commerce platform built with Node.js and Express.
+WattWheels is an e-commerce web application developed collaboratively by a team of four as part of the EECS 4413 university course.
+
+This repository is a portfolio copy of our original group project, showcasing our collaborative development, technical implementation, and software engineering skills.
+
+All original contributions and commit history have been preserved. Credit for the project belongs to all team members.
 
 ## Quick Setup
 
