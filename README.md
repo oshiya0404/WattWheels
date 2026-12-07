@@ -1,163 +1,99 @@
-# WattWheels - E-commerce Platform
+# WattWheels: E-Commerce Platform for Electric Vehicles
 
-WattWheels is an e-commerce web application developed collaboratively by a team of four as part of the EECS 4413 university course.
+WattWheels is a full-stack e-commerce web app for browsing and buying electric vehicles. It was built by a team of four for **EECS 4413 (Building E-Commerce Systems)** at York University.
 
-This repository is a portfolio copy of our original group project, showcasing our collaborative development, technical implementation, and software engineering skills.
+This repository is a portfolio copy of our original group project. The original commit history is preserved, and credit for the project belongs to all team members.
 
-All original contributions and commit history have been preserved. Credit for the project belongs to all team members.
+## Tech stack
 
-## Technology Stack
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, React Router, Webpack, Babel, CSS |
+| Backend | Node.js, Express (MVC: routes → controllers → DAOs) |
+| Database | SQLite (`sqlite3`), with foreign keys enabled |
+| Auth | JWT (`jsonwebtoken`, 24-hour tokens), bcrypt password hashing (`bcryptjs`), role-based middleware |
+| Testing | Postman collection in `tests/` |
+| Deployment | Render (`render.yaml`, persistent disk for the SQLite file) |
 
-- Frontend: JavaScript, HTML, CSS
-- Backend: Node.js
-- Authentication: JWT
-- API: RESTful API
-- Architecture: MVC (Model-View-Controller)
-- Testing: Postman
-- Version Control: Git & GitHub
+## Features
 
-## Team & Contributions
+- **Shopping:** product catalog with search and category filters, product detail pages, cart, checkout and order history
+- **Reviews:** ratings and reviews per product, with review stats
+- **Tools:** compare vehicles side by side, a loan calculator and a hot-deals page
+- **Accounts:** register, log in, and view or edit a profile
+- **Admin dashboard:** manage products and stock, see low-stock items, view all orders, update order status and see order stats
+- **Help chatbot:** a rule-based assistant that answers common questions (pricing, delivery, specific models) by matching keywords
 
-WattWheels was developed collaboratively by a team of four students as part of EECS 4413.
+## My contributions
 
-### My Contributions
+I owned **authentication and user management**:
 
-- Implemented authentication and user management functionality.
-- Contributed to backend development and project integration.
-- Collaborated with team members to integrate individual modules into the application.
-- Participated in project deliverables and collaborative development using Git and GitHub.
+- Registration, login and profile endpoints, with input validation (required fields, email format, minimum password length)
+- Passwords hashed with bcrypt and never returned in any API response
+- JWTs that carry the user's ID, email and role and expire after 24 hours
+- Express middleware: `authenticateToken` for protected routes and `requireAdmin` for admin-only routes (products, stock, orders and user management)
+- React login, register and profile pages, backed by a shared `AuthContext`
+- Integrating auth with the team's cart, order and review services, and merging team branches
 
-### Project Contributors
+## Project structure
 
-- [oshiya0404](https://github.com/oshiya0404)
-- [atmiya0](https://github.com/atmiya0)
-- [PratyushJajodia](https://github.com/PratyushJajodia)
-- [dhruvkapa](https://github.com/dhruvkapa)
+```
+backend/
+  app.js            Express server: JSON, CORS, API routes, serves the built frontend
+  routes/           URL → controller mapping (users, products, cart, orders, reviews, chatbot)
+  controllers/      Request handling and business logic
+  models/           DAOs that read and write SQLite
+  middleware/       auth.js: JWT verification and role checks
+  db/sqlConfig.js   Opens SQLite, creates tables, seeds an admin account and sample products
+frontend/
+  src/pages/        Home, Products, ProductDetail, Cart, Checkout, Profile, AdminDashboard, ...
+  src/context/      AuthContext and CartContext
+  src/components/   Header, ReviewCard, FloatingChatbot, OrderConfirmation
+tests/              Postman collection
+```
 
-The original commit history has been preserved to reflect each team member's contributions.
+## API
 
-## Quick Setup
+All endpoints are under `/api`. Routes marked 🔒 need a JWT (`Authorization: Bearer <token>`); 👑 means admin only.
 
-### Prerequisites
-- Node.js (version 18+)
-- npm
+| Area | Endpoints |
+|---|---|
+| Health | `GET /health` |
+| Users | `POST /users/register`, `POST /users/login`, `GET/PUT /users/profile` 🔒, `GET /users` 👑, `DELETE /users/:id` 👑 |
+| Products | `GET /products`, `/products/search`, `/products/category/:category`, `/products/:id`; `POST/PUT/DELETE /products...` 👑; `GET /products/low-stock` 👑 |
+| Cart 🔒 | `GET /cart`, `GET /cart/details`, `POST /cart/add`, `PUT /cart/update`, `DELETE /cart/remove/:productId`, `DELETE /cart/clear` |
+| Orders 🔒 | `POST /orders`, `GET /orders/my-orders`, `GET /orders/:id`, `PUT /orders/:id/cancel`; admin: `GET /orders`, `PUT /orders/:id/status`, `/orders/admin/stats`, `/orders/admin/recent`, `/orders/admin/status/:status` |
+| Reviews | `GET /reviews`, `/reviews/recent`, `/reviews/product/:productId`, `/reviews/product/:productId/stats`; `POST/PUT/DELETE /reviews...` 🔒 |
+| Chatbot | `POST /chatbot` |
 
-### Installation
-1. Clone the repo:
+## Run it locally
+
+Requires Node.js 18+.
+
 ```bash
 git clone https://github.com/oshiya0404/WattWheels.git
 cd WattWheels
-```
-
-2. Install dependencies:
-```bash
 npm install
+cp env.example .env        # then set JWT_SECRET to a long random string
+npm start                  # runs the API and the React dev server together
 ```
 
-3. Start the server:
-```bash
-node app.js
-```
+- React app: http://localhost:3001 (requests to `/api` are proxied to the backend)
+- API: http://localhost:3000/api (health check at `/api/health`)
 
-The app will run on `http://localhost:3000`
+On first run the app creates the SQLite database, its tables and some sample products automatically.
 
-## What's Included
-
-### Frontend
-- Landing page at `http://localhost:3000`
-- Product catalog, cart, checkout, user auth pages
-- Admin dashboard for reports
-
-### API Endpoints
-The API is available at `http://localhost:3000/api/`
-
-Main endpoints:
-- `/api/health` - Check if server is running
-- `/api/users` - User registration, login, profile
-- `/api/products` - Product catalog, search, details
-- `/api/cart` - Shopping cart operations
-- `/api/orders` - Order management
-- `/api/reviews` - Product reviews
-
-## Testing the API
-
-### Method 1: Postman (Recommended)
-This project includes a Postman collection with 20 test cases covering all the major functionality.
-
-1. Open Postman
-2. Import the collection: `tests/wattwheels.postman_collection.json`
-3. The collection has tests for:
-   - Health check
-   - User registration/login
-   - Product operations
-   - Cart management
-   - Order processing
-   - Review system
-
-### Method 2: Manual Testing
-You can also test manually using curl or any HTTP client:
+To run it the way production does:
 
 ```bash
-# Health check
-curl http://localhost:3000/api/health
-
-# Register a user
-curl -X POST http://localhost:3000/api/users/register \
-  -H "Content-Type: application/json" \
-  -d '{"username":"testuser","email":"test@example.com","password":"password123"}'
-
-# Login
-curl -X POST http://localhost:3000/api/users/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"test@example.com","password":"password123"}'
+npm run build              # bundles the React app into dist/
+npm run start:prod         # Express serves the API and the built frontend
 ```
 
-## Project Structure
+## Testing
 
-```
-wattwheels/
-├── app.js                 # Main server file
-├── package.json           # Dependencies
-├── controllers/           # Business logic
-├── models/               # Data models
-├── routes/               # API routes
-├── middleware/           # Auth middleware
-├── public/               # Frontend files
-└── tests/                # Postman collection
-```
+Import `tests/wattwheels.postman_collection.json` into Postman. It covers the health check, registration and login, products, cart, orders and reviews.
 
-## Features Implemented
+## Contributors
 
-- [x] User authentication (register/login)
-- [x] Product catalog with search
-- [x] Shopping cart functionality
-- [x] Order processing
-- [x] Product reviews
-- [x] Admin dashboard
-- [x] JWT authentication
-- [x] CORS support
-
-## Technical Notes
-
-- The app uses in-memory storage for now (no database setup required)
-- All API endpoints are documented in the Postman collection
-- Frontend is fully functional and connects to the API
-- JWT tokens are used for authentication
-- The app follows MVC architecture (check `MVC_ARCHITECTURE.md` for details)
-
-## Running in Development
-
-```bash
-node app.js
-```
-
-## Common Issues
-
-If you get a port error, change the port in `app.js` or set the PORT environment variable:
-```bash
-PORT=3001 node app.js
-```
-
-## Contact
-
-If you have any questions, feel free to reach out! 
+[oshiya0404](https://github.com/oshiya0404) · [atmiya0](https://github.com/atmiya0) · [PratyushJajodia](https://github.com/PratyushJajodia) · [dhruvkapa](https://github.com/dhruvkapa)
